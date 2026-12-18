@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FitTrack: diário de treinos para Android</title>
+<meta name="description" content="App Android em Kotlin com SQLite para registrar treinos e acompanhar a meta da semana, sem internet e sem conta.">
+<meta property="og:title" content="FitTrack: diário de treinos para Android">
+<meta property="og:description" content="App Android em Kotlin com SQLite, offline.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 108 108'%3E%3Crect width='108' height='108' rx='24' fill='%230f766e'/%3E%3Cpath fill='%23fff' d='M36 51h36v6H36zM32 40h7v28h-7zM69 40h7v28h-7zM26 45h5v18h-5zM77 45h5v18h-5z'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --tinta: #18181b;
+    --suave: #52525b;
+    --linha: #e4e4e7;
+    --fundo: #ffffff;
+    --painel: #f4f4f5;
+    --destaque: #0f766e;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font: 17px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+    color: var(--tinta);
+    background: var(--fundo);
+  }
+  .faixa { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  a { color: var(--destaque); text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--destaque); outline-offset: 3px; border-radius: 4px; }
+  h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+  h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 650; }
+  h3 { font-size: 1.15rem; font-weight: 650; letter-spacing: -0.01em; }
+  p { text-wrap: pretty; }
+
+  .topo { display: flex; justify-content: space-between; align-items: center; padding-block: 20px; }
+  .marca { font-weight: 650; }
+
+  .abertura {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+    padding-block: 40px 88px;
+  }
+  .abertura h1 { font-size: clamp(2.4rem, 5.4vw, 3.9rem); font-weight: 680; letter-spacing: -0.035em; }
+  .abertura p { margin-top: 20px; font-size: 1.15rem; color: var(--suave); max-width: 34em; }
+  .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 32px; }
+  .botao {
+    background: var(--destaque);
+    color: #fff;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 12px 22px;
+    border-radius: 8px;
+  }
+  .botao:hover { background: #115e59; }
+
+  .tela {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 26px;
+    border: 1px solid #d4d4d8;
+    background: var(--painel);
+  }
+  .par { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 520px; justify-self: end; }
+  .par .tela:last-child { margin-top: 48px; }
+
+  section { padding-block: 80px; border-top: 1px solid var(--linha); }
+
+  .passo { display: grid; grid-template-columns: 260px 1fr; gap: 72px; align-items: center; margin-top: 56px; }
+  .passo:nth-of-type(even) { grid-template-columns: 1fr 260px; }
+  .passo:nth-of-type(even) .tela { order: 2; }
+  .passo div { max-width: 32em; }
+  .passo:nth-of-type(even) div { justify-self: end; }
+  .passo h3 { font-size: 1.5rem; }
+  .passo p { margin-top: 12px; color: var(--suave); }
+
+  .decisoes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 64px; margin-top: 40px; }
+  .decisoes p { margin-top: 8px; color: var(--suave); }
+  code { font: 0.9em ui-monospace, "Cascadia Code", Consolas, monospace; background: var(--painel); padding: 1px 6px; border-radius: 4px; color: var(--tinta); }
+
+  dl { margin-top: 32px; display: grid; grid-template-columns: 12em 1fr; }
+  dt, dd { padding-block: 14px; border-bottom: 1px solid var(--linha); }
+  dt { font-weight: 600; }
+  dd { color: var(--suave); }
+
+  .nota { margin-top: 16px; color: var(--suave); max-width: 42em; }
+  footer { border-top: 1px solid var(--linha); padding-block: 28px; color: var(--suave); font-size: 0.95rem; }
+
+  @media (max-width: 800px) {
+    .abertura { grid-template-columns: 1fr; padding-block: 24px 64px; }
+    .par { justify-self: center; }
+    section { padding-block: 56px; }
+    .passo, .passo:nth-of-type(even) { grid-template-columns: 1fr; gap: 24px; }
+    .passo:nth-of-type(even) .tela { order: 0; }
+    .passo:nth-of-type(even) div { justify-self: start; }
+    .passo .tela { max-width: 240px; }
+    .decisoes { grid-template-columns: 1fr; gap: 28px; }
+    dl { grid-template-columns: 1fr; }
+    dt { border: 0; padding-bottom: 0; }
+    dd { padding-top: 2px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="faixa topo">
+  <span class="marca">FitTrack</span>
+  <a href="https://github.com/xjonathansilva/fittrack">Código no GitHub</a>
+</header>
+
+<main>
+  <div class="faixa abertura">
+    <div>
+      <h1>Um diário de treinos que cabe no intervalo entre as séries</h1>
+      <p>App Android em Kotlin para registrar treinos e acompanhar a meta da semana. Os dados ficam no aparelho, em SQLite, sem internet e sem conta.</p>
+      <div class="acoes">
+        <a class="botao" href="https://github.com/xjonathansilva/fittrack">Ver o código</a>
+        <a href="#telas">Conhecer as telas</a>
+      </div>
+    </div>
+    <div class="par">
+      <img class="tela" src="img/menu.webp" width="540" height="1200" alt="Menu do FitTrack com a meta da semana, o botão Registrar treino e os últimos treinos">
+      <img class="tela" src="img/progresso.webp" width="540" height="1200" alt="Tela Meu progresso com dias treinados e barras por grupo muscular">
+    </div>
+  </div>
+
+  <section id="telas">
+    <div class="faixa">
+      <h2>Do registro ao progresso</h2>
+
+      <article class="passo">
+        <img class="tela" src="img/novo-treino.webp" width="540" height="1200" loading="lazy" alt="Formulário de novo treino com exercício, grupo muscular, data, carga e intensidade">
+        <div>
+          <h3>Registrar</h3>
+          <p>O formulário mostra só o que faz sentido para o treino. Em Cardio, a carga em kg dá lugar à distância em km. Se a atividade não está na lista, a opção "Outra" abre um campo para digitar.</p>
+          <p>Os erros aparecem no próprio campo, e o calendário não aceita datas futuras.</p>
+        </div>
+      </article>
+
+      <article class="passo">
+        <img class="tela" src="img/meus-treinos.webp" width="540" height="1200" loading="lazy" alt="Lista Meus treinos, cada um com selo do grupo, carga, situação e botões de editar e excluir">
+        <div>
+          <h3>Rever e corrigir</h3>
+          <p>Os treinos aparecem do mais recente para o mais antigo. Cada grupo muscular tem o mesmo selo colorido em todas as telas, e os botões de editar e excluir estão sempre à vista.</p>
+          <p>Excluir pede confirmação.</p>
+        </div>
+      </article>
+
+      <article class="passo">
+        <img class="tela" src="img/progresso.webp" width="540" height="1200" loading="lazy" alt="Progresso da semana: 1 de 6 dias, exercícios por dia e grupos treinados">
+        <div>
+          <h3>Acompanhar a semana</h3>
+          <p>O atleta escolhe quantos dias por semana quer treinar. O app compara os dias treinados com essa meta e mostra o que foi feito em cada dia, os grupos trabalhados e a intensidade.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="faixa">
+      <h2>Decisões de código</h2>
+      <div class="decisoes">
+        <div>
+          <h3>O banco evolui sem perder treinos</h3>
+          <p>O esquema está na versão 3. O <code>onUpgrade</code> acrescenta as colunas de distância e de data com <code>ALTER TABLE</code>, sem recriar a tabela.</p>
+        </div>
+        <div>
+          <h3>Estrutura separada das operações</h3>
+          <p><code>BancoHelper</code> só cria e atualiza o banco. Inserir, listar, atualizar e excluir ficam no <code>TreinoDao</code>.</p>
+        </div>
+        <div>
+          <h3>Um formulário para duas telas</h3>
+          <p>Cadastro e edição compartilham o layout e a validação em <code>FormularioTreino</code>, então uma regra nova vale para as duas.</p>
+        </div>
+        <div>
+          <h3>Porcentagens que somam 100%</h3>
+          <p>Os gráficos arredondam pelo método do maior resto, para a soma não dar 99% nem 101%.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="faixa">
+      <h2>Tecnologias</h2>
+      <dl>
+        <dt>Linguagem</dt><dd>Kotlin</dd>
+        <dt>Interface</dt><dd>Android Views em XML, ConstraintLayout e Material 3, com tema claro e escuro</dd>
+        <dt>Dados</dt><dd>SQLite para os treinos e SharedPreferences para a meta semanal</dd>
+        <dt>Compatibilidade</dt><dd>Android 8.0 (API 26) ou mais novo</dd>
+      </dl>
+      <p class="nota">O login é só demonstrativo, com usuários fictícios fixos no código. As instruções para rodar estão no <a href="https://github.com/xjonathansilva/fittrack#como-rodar">README</a>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="faixa">
+      <h2>Autoria</h2>
+      <p class="nota">Projeto acadêmico em dupla para a disciplina de Programação para Dispositivos Móveis da FATEC Mococa, no 2º semestre de 2026.</p>
+      <p class="nota"><a href="https://github.com/xjonathansilva">Jonathan G. Silva</a> fez as telas de Login e Menu, o banco SQLite e os testes. As telas de cadastro, histórico e progresso ficaram com o outro integrante da dupla.</p>
+    </div>
+  </section>
+</main>
+
+<footer><div class="faixa">FitTrack, 2026</div></footer>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fundo"
+    android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingStart="20dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="24dp">
+
+        <!-- Saudação (nome vindo do login) + Sair -->
+        <Button
+            android:id="@+id/btnSair"
+            style="@style/Widget.FitTrack.Button.Texto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sair"
+            app:icon="@drawable/ic_logout"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/txtSaudacao"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif-medium"
+            android:maxLines="1"
+            android:text="Olá, Atleta"
+            android:textColor="@color/tinta"
+            android:textSize="26sp"
+            app:layout_constraintEnd_toStartOf="@id/btnSair"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <TextView
+            android:id="@+id/txtSubtitulo"
+            style="@style/Widget.FitTrack.Legenda"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Pronto para treinar hoje?"
+            android:textSize="15sp"
+            app:layout_constraintEnd_toStartOf="@id/btnSair"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txtSaudacao" />
+
+        <include
+            layout="@layout/cartao_meta"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/txtSubtitulo" />
+
+        <Button
+            android:id="@+id/btnNovoTreino"
+            style="@style/Widget.FitTrack.Button.Principal"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Registrar treino"
+            app:icon="@drawable/ic_add"
+            app:iconGravity="textStart"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/cartaoMeta" />
+
+        <!-- Dois atalhos lado a lado (corrente horizontal) -->
+        <Button
+            android:id="@+id/btnHistorico"
+            style="@style/Widget.FitTrack.Button.Atalho"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="6dp"
+            android:text="Meus treinos"
+            app:icon="@drawable/ic_history"
+            app:layout_constraintEnd_toStartOf="@id/btnProgresso"
+            app:layout_constraintHorizontal_chainStyle="spread"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnNovoTreino" />
+
+        <Button
+            android:id="@+id/btnProgresso"
+            style="@style/Widget.FitTrack.Button.Atalho"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:text="Meu progresso"
+            app:icon="@drawable/ic_chart"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/btnHistorico"
+            app:layout_constraintTop_toTopOf="@id/btnHistorico" />
+
+        <Button
+            android:id="@+id/btnAjuda"
+            style="@style/Widget.FitTrack.Button.Linha"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="Como usar o app"
+            app:icon="@drawable/ic_help"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnHistorico" />
+
+        <!-- Últimos treinos -->
+        <Button
+            android:id="@+id/btnVerTodos"
+            style="@style/Widget.FitTrack.Button.Texto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="Ver todos"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnAjuda" />
+
+        <TextView
+            android:id="@+id/txtTituloUltimos"
+            style="@style/Widget.FitTrack.Titulo"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:text="Últimos treinos"
+            app:layout_constraintBottom_toBottomOf="@id/btnVerTodos"
+            app:layout_constraintEnd_toStartOf="@id/btnVerTodos"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="@id/btnVerTodos" />
+
+        <LinearLayout
+            android:id="@+id/containerUltimos"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/btnVerTodos" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cartaoSemTreinos"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/containerUltimos">
+
+            <TextView
+                style="@style/Widget.FitTrack.Legenda"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="20dp"
+                android:text="Você ainda não registrou nenhum treino. Toque em Registrar treino para começar." />
+        </com.google.android.material.card.MaterialCardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</ScrollView>

@@ -1,0 +1,337 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fundo">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:navigationContentDescription="Voltar"
+        app:navigationIcon="@drawable/ic_arrow_back"
+        app:title="Novo treino" />
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/btnSalvarTreino"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/toolbar"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="16dp">
+
+            <!-- O que você treinou? -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        style="@style/Widget.FitTrack.Titulo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="O que você treinou?" />
+
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilExercicio"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Exercício"
+                        app:placeholderText="Ex.: Supino reto">
+
+                        <EditText
+                            android:id="@+id/edtExercicio"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:importantForAutofill="no"
+                            android:inputType="textCapSentences"
+                            android:maxLines="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <TextView
+                        style="@style/Widget.FitTrack.Legenda"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="6dp"
+                        android:labelFor="@id/spnGrupo"
+                        android:text="Grupo muscular"
+                        android:textSize="13sp" />
+
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="56dp"
+                        android:background="@drawable/bg_campo">
+
+                        <Spinner
+                            android:id="@+id/spnGrupo"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@null"
+                            android:dropDownVerticalOffset="56dp"
+                            android:dropDownWidth="match_parent"
+                            android:spinnerMode="dropdown" />
+
+                        <ImageView
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_gravity="end|center_vertical"
+                            android:layout_marginEnd="12dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_arrow_drop_down"
+                            app:tint="@color/tinta_suave" />
+                    </FrameLayout>
+
+                    <!-- Só aparece quando o grupo é "Outra" -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilOutra"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Qual atividade?"
+                        android:visibility="gone"
+                        app:placeholderText="Ex.: Funcional, Natação">
+
+                        <EditText
+                            android:id="@+id/edtOutra"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:importantForAutofill="no"
+                            android:inputType="textCapSentences"
+                            android:maxLength="30"
+                            android:maxLines="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Data do treino: toque para escolher no calendário -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilData"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Data"
+                        app:endIconDrawable="@drawable/ic_calendar"
+                        app:endIconMode="custom"
+                        app:endIconTint="@color/acao_texto">
+
+                        <EditText
+                            android:id="@+id/edtData"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:clickable="true"
+                            android:cursorVisible="false"
+                            android:focusable="false"
+                            android:importantForAutofill="no"
+                            android:inputType="none" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Quanto? -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        style="@style/Widget.FitTrack.Titulo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Quanto?" />
+
+                    <!-- Carga em kg (todos os grupos menos Cardio) -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilCarga"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Carga"
+                        app:suffixText="kg">
+
+                        <EditText
+                            android:id="@+id/edtCarga"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:importantForAutofill="no"
+                            android:inputType="number"
+                            android:maxLength="4"
+                            android:maxLines="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+
+                    <!-- Distância em km (só Cardio) -->
+                    <com.google.android.material.textfield.TextInputLayout
+                        android:id="@+id/tilDistancia"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:hint="Distância"
+                        android:visibility="gone"
+                        app:suffixText="km">
+
+                        <EditText
+                            android:id="@+id/edtDistancia"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:digits="0123456789.,"
+                            android:importantForAutofill="no"
+                            android:inputType="numberDecimal"
+                            android:maxLength="6"
+                            android:maxLines="1" />
+                    </com.google.android.material.textfield.TextInputLayout>
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Como foi? -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:paddingStart="20dp"
+                    android:paddingTop="20dp"
+                    android:paddingEnd="20dp"
+                    android:paddingBottom="8dp">
+
+                    <TextView
+                        style="@style/Widget.FitTrack.Titulo"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Como foi?" />
+
+                    <TextView
+                        style="@style/Widget.FitTrack.Legenda"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="Intensidade"
+                        android:textSize="13sp" />
+
+                    <RadioGroup
+                        android:id="@+id/rgIntensidade"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:checkedButton="@id/rbModerada"
+                        android:orientation="vertical">
+
+                        <RadioButton
+                            android:id="@+id/rbLeve"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Leve"
+                            android:textColor="@color/tinta"
+                            android:textSize="15sp" />
+
+                        <RadioButton
+                            android:id="@+id/rbModerada"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Moderada"
+                            android:textColor="@color/tinta"
+                            android:textSize="15sp" />
+
+                        <RadioButton
+                            android:id="@+id/rbIntensa"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="Intensa"
+                            android:textColor="@color/tinta"
+                            android:textSize="15sp" />
+                    </RadioGroup>
+
+                    <!-- Muda conforme a intensidade escolhida (listener do RadioGroup) -->
+                    <TextView
+                        android:id="@+id/txtIntensidadeDica"
+                        style="@style/Widget.FitTrack.Legenda"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4dp"
+                        android:textSize="13sp" />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="8dp"
+                        android:background="@color/divisoria" />
+
+                    <CheckBox
+                        android:id="@+id/chkAquecimento"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:text="Fiz aquecimento"
+                        android:textColor="@color/tinta"
+                        android:textSize="15sp" />
+
+                    <Switch
+                        android:id="@+id/swConcluido"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:minHeight="56dp"
+                        android:paddingStart="6dp"
+                        android:text="Terminei o treino"
+                        android:textColor="@color/tinta"
+                        android:textSize="15sp"
+                        android:thumbTint="@color/switch_thumb"
+                        android:trackTint="@color/switch_track"
+                        android:trackTintMode="src_over" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Só na edição -->
+            <Button
+                android:id="@+id/btnExcluirTreino"
+                style="@style/Widget.FitTrack.Button.Perigo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:text="Excluir treino"
+                android:visibility="gone"
+                app:icon="@drawable/ic_delete"
+                app:iconGravity="textStart" />
+        </LinearLayout>
+    </ScrollView>
+
+    <Button
+        android:id="@+id/btnSalvarTreino"
+        style="@style/Widget.FitTrack.Button.Principal"
+        android:layout_width="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="16dp"
+        android:text="Salvar treino" />
+</androidx.constraintlayout.widget.ConstraintLayout>

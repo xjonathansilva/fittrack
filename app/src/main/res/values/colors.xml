@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mundo "Cartões amigáveis": fundo claro, cartões brancos, laranja só no que dá para tocar. -->
+<resources>
+    <color name="fundo">#F3F5F8</color>
+    <color name="cartao">#FFFFFF</color>
+    <color name="tinta">#1B1F24</color>
+    <color name="tinta_suave">#5F6B7A</color>
+    <color name="contorno">#8792A2</color>
+    <color name="divisoria">#E3E8EF</color>
+    <color name="trilho">#E6EAF0</color>
+
+    <!-- Ênfase que não é clicável (dias treinados, barra da meta) -->
+    <color name="sobre_tinta">#FFFFFF</color>
+
+    <!-- Intensidade: uma escala só de cinza, sem pegar cor de grupo -->
+    <color name="int_leve">#7C8796</color>
+    <color name="int_moderada">#4B5563</color>
+    <color name="int_intensa">#1B1F24</color>
+
+    <!-- Ação: botões e o que pode ser tocado -->
+    <color name="acao">#CC4A1A</color>
+    <color name="sobre_acao">#FFFFFF</color>
+    <color name="acao_suave">#FDECE6</color>
+    <!-- Laranja um pouco mais escuro para texto e ícones tocáveis (legível sobre o fundo) -->
+    <color name="acao_texto">#B8410F</color>
+    <color name="sobre_acao_texto">#FFFFFF</color>
+
+    <!-- Estados: verde só para "concluído", vermelho só para "excluir" -->
+    <color name="sucesso">#1E7B45</color>
+    <color name="sucesso_suave">#E3F3E9</color>
+    <color name="perigo">#B42318</color>
+    <color name="perigo_suave">#FBE9E7</color>
+    <color name="neutro_suave">#EEF1F5</color>
+
+    <!-- Cor de cada grupo muscular (ícone e barras) e o fundo suave do selo -->
+    <color name="g_peito">#2F6FEB</color>
+    <color name="g_peito_suave">#E5EEFD</color>
+    <color name="g_costas">#0E9488</color>
+    <color name="g_costas_suave">#DDF4F1</color>
+    <color name="g_pernas">#7048E8</color>
+    <color name="g_pernas_suave">#ECE6FD</color>
+    <color name="g_ombros">#687A0F</color>
+    <color name="g_ombros_suave">#EEF3D6</color>
+    <color name="g_bracos">#D6336C</color>
+    <color name="g_bracos_suave">#FCE4EC</color>
+    <color name="g_cardio">#0B7FBF</color>
+    <color name="g_cardio_suave">#DDF1FB</color>
+    <color name="g_outra">#5F6B7A</color>
+    <color name="g_outra_suave">#EAEEF3</color>
+</resources>

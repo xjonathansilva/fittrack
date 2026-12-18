@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Theme.FitTrack" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/acao_texto</item>
+        <item name="colorOnPrimary">@color/sobre_acao_texto</item>
+        <item name="colorPrimaryContainer">@color/acao_suave</item>
+        <item name="colorOnPrimaryContainer">@color/tinta</item>
+        <item name="colorSecondary">@color/acao_texto</item>
+        <item name="colorOnSecondary">@color/sobre_acao_texto</item>
+        <item name="colorSurface">@color/cartao</item>
+        <item name="colorOnSurface">@color/tinta</item>
+        <item name="colorOnSurfaceVariant">@color/tinta_suave</item>
+        <item name="colorSurfaceContainerHigh">@color/cartao</item>
+        <item name="colorOutline">@color/contorno</item>
+        <item name="colorOutlineVariant">@color/divisoria</item>
+        <item name="colorError">@color/perigo</item>
+        <item name="colorSurfaceInverse">@color/tinta</item>
+        <item name="colorOnSurfaceInverse">@color/cartao</item>
+        <item name="android:colorBackground">@color/fundo</item>
+
+        <item name="android:statusBarColor">@color/fundo</item>
+        <item name="android:windowLightStatusBar">@bool/barras_claras</item>
+        <item name="android:navigationBarColor">@color/fundo</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/barras_claras</item>
+
+        <item name="toolbarStyle">@style/Widget.FitTrack.Toolbar</item>
+        <item name="materialCardViewStyle">@style/Widget.FitTrack.Card</item>
+        <item name="textInputStyle">@style/Widget.FitTrack.TextField</item>
+    </style>
+
+    <!-- Barra superior da cor do fundo, sem sombra -->
+    <style name="Widget.FitTrack.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/fundo</item>
+        <item name="titleTextColor">@color/tinta</item>
+        <item name="navigationIconTint">@color/tinta</item>
+        <item name="titleTextAppearance">@style/TextAppearance.Material3.TitleLarge</item>
+    </style>
+
+    <!-- Cartão branco, cantos de 20dp, sem sombra -->
+    <style name="Widget.FitTrack.Card" parent="Widget.Material3.CardView.Filled">
+        <item name="cardBackgroundColor">@color/cartao</item>
+        <item name="cardCornerRadius">20dp</item>
+        <item name="cardElevation">0dp</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+
+    <style name="Widget.FitTrack.TextField" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">12dp</item>
+        <item name="boxCornerRadiusTopEnd">12dp</item>
+        <item name="boxCornerRadiusBottomStart">12dp</item>
+        <item name="boxCornerRadiusBottomEnd">12dp</item>
+    </style>
+
+    <!-- Textos -->
+    <style name="Widget.FitTrack.Titulo" parent="">
+        <item name="android:textSize">17sp</item>
+        <item name="android:textColor">@color/tinta</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="Widget.FitTrack.Legenda" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/tinta_suave</item>
+        <item name="android:lineSpacingExtra">2dp</item>
+    </style>
+
+    <style name="Widget.FitTrack.Chip" parent="">
+        <item name="android:background">@drawable/bg_chip</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:drawablePadding">4dp</item>
+        <item name="android:gravity">center_vertical</item>
+    </style>
+
+    <!-- Ação principal: pílula azul -->
+    <style name="Widget.FitTrack.Button.Principal" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/acao</item>
+        <item name="android:textColor">@color/sobre_acao</item>
+        <item name="iconTint">@color/sobre_acao</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="cornerRadius">28dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- Cartão grande de navegação (ícone em cima, texto embaixo) -->
+    <style name="Widget.FitTrack.Button.Atalho" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/cartao</item>
+        <item name="android:textColor">@color/tinta</item>
+        <item name="iconTint">@color/acao_texto</item>
+        <item name="iconGravity">top</item>
+        <item name="iconSize">28dp</item>
+        <item name="iconPadding">8dp</item>
+        <item name="cornerRadius">20dp</item>
+        <item name="android:minHeight">104dp</item>
+        <item name="android:paddingTop">16dp</item>
+        <item name="android:paddingBottom">16dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:elevation">0dp</item>
+    </style>
+
+    <!-- Linha clicável em cartão (ícone à esquerda) -->
+    <style name="Widget.FitTrack.Button.Linha" parent="Widget.FitTrack.Button.Atalho">
+        <item name="iconGravity">start</item>
+        <item name="iconSize">24dp</item>
+        <item name="iconPadding">16dp</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:minHeight">64dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingTop">8dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+
+    <style name="Widget.FitTrack.Button.Texto" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/acao_texto</item>
+        <item name="iconTint">@color/acao_texto</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:minHeight">48dp</item>
+    </style>
+
+    <!-- Excluir: contorno vermelho -->
+    <style name="Widget.FitTrack.Button.Perigo" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:textColor">@color/perigo</item>
+        <item name="iconTint">@color/perigo</item>
+        <item name="strokeColor">@color/perigo</item>
+        <item name="cornerRadius">28dp</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <!-- Botão só de ícone (editar / excluir) com 48dp de toque -->
+    <style name="Widget.FitTrack.IconeBotao" parent="">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:scaleType">fitCenter</item>
+        <item name="android:focusable">false</item>
+    </style>
+</resources>

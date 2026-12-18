@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fundo">#111418</color>
+    <color name="cartao">#1B1F25</color>
+    <color name="tinta">#ECEFF3</color>
+    <color name="tinta_suave">#A6AFBB</color>
+    <color name="contorno">#8A94A3</color>
+    <color name="divisoria">#2B313A</color>
+    <color name="trilho">#2B313A</color>
+
+    <color name="sobre_tinta">#111418</color>
+
+    <color name="int_leve">#7F8A99</color>
+    <color name="int_moderada">#B3BCC8</color>
+    <color name="int_intensa">#ECEFF3</color>
+
+    <color name="acao">#FF8A50</color>
+    <color name="sobre_acao">#1B1F24</color>
+    <color name="acao_suave">#3A2418</color>
+    <color name="acao_texto">#FFA275</color>
+    <color name="sobre_acao_texto">#1B1F24</color>
+
+    <color name="sucesso">#6FD39A</color>
+    <color name="sucesso_suave">#1C3326</color>
+    <color name="perigo">#FF8A80</color>
+    <color name="perigo_suave">#3A1E1C</color>
+    <color name="neutro_suave">#262B33</color>
+
+    <color name="g_peito">#8AB4FF</color>
+    <color name="g_peito_suave">#1B2740</color>
+    <color name="g_costas">#4DD0C1</color>
+    <color name="g_costas_suave">#16302D</color>
+    <color name="g_pernas">#A98BFF</color>
+    <color name="g_pernas_suave">#2A2340</color>
+    <color name="g_ombros">#B8C94A</color>
+    <color name="g_ombros_suave">#2A2F15</color>
+    <color name="g_bracos">#FF7AA8</color>
+    <color name="g_bracos_suave">#38202B</color>
+    <color name="g_cardio">#5CC3F5</color>
+    <color name="g_cardio_suave">#182C38</color>
+    <color name="g_outra">#A6AFBB</color>
+    <color name="g_outra_suave">#262B33</color>
+</resources>
